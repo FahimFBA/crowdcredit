@@ -67,12 +67,9 @@ export const userAuthAPI = createApi({
             .eq("email", email)
             .single();
 
-          // throw error if user doesn't exist
-          if (data == null) {
-            throw new Error(
-              "User doesn't exist in Database, Please contact Admin at alumni@aspari.fr",
-            );
-          } else {
+          // only send the link if the user exists, but respond identically
+          // either way so the response can't be used to enumerate accounts
+          if (data != null) {
             await supabase.auth.signInWithOtp({
               email,
               options: {
@@ -84,7 +81,7 @@ export const userAuthAPI = createApi({
           }
 
           return {
-            data: "Login Link sent to your email",
+            data: "If an account with that email exists, a login link has been sent to it",
           };
         } catch (err) {
           return {
@@ -177,31 +174,26 @@ export const userAuthAPI = createApi({
                 ? true
                 : false,
             );
+          // send the appropriate email if an account exists, but always
+          // respond with the same generic message so the response can't
+          // be used to enumerate which emails have accounts
           if (accountExists && userExistsInDb) {
             await supabase.auth.resetPasswordForEmail(email, {
               redirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
             });
-            return {
-              data: {
-                title: "Password reset link sent to your email",
-                description: "Please check email and follow instructions.",
-              },
-            };
           } else if (userExistsInDb && !accountExists) {
             await supabase.auth.admin.inviteUserByEmail(email, {
               redirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
             });
-            return {
-              data: {
-                title: "Invitation sent to your email address",
-                description: "Please check email and follow instructions.",
-              },
-            };
-          } else {
-            throw new Error(
-              "User doesn't exist in Database, Please contact Admin at alumni@aspari.fr",
-            );
           }
+
+          return {
+            data: {
+              title: "Check your email",
+              description:
+                "If an account with that email exists, you'll receive instructions shortly.",
+            },
+          };
         } catch (err) {
           return {
             error: err as Error,
