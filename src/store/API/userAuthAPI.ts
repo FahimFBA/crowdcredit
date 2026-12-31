@@ -9,8 +9,6 @@ import {
 import { profileCreationInitialState } from "../InitialStates";
 
 const supabaseUsersTableName = "users";
-// i built this using the sql editor in supabase 👇
-const supabaseAuthUsersTableName = "auth_users_database";
 const UsersBucketName = "Users";
 
 export const userAuthAPI = createApi({
@@ -60,25 +58,16 @@ export const userAuthAPI = createApi({
     sendEmailLinkSignin: builder.mutation<string, Pick<IUserAuth, "email">>({
       queryFn: async ({ email }) => {
         try {
-          // first check if user exists in the database
-          const { data } = await supabase
-            .from(supabaseUsersTableName)
-            .select("email")
-            .eq("email", email)
-            .single();
-
-          // only send the link if the user exists, but respond identically
-          // either way so the response can't be used to enumerate accounts
-          if (data != null) {
-            await supabase.auth.signInWithOtp({
-              email,
-              options: {
-                // set this to false if you do not want the user to be automatically signed up
-                shouldCreateUser: true,
-                emailRedirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
-              },
-            });
-          }
+          // Never look the email up from the client: the lookup itself would
+          // reveal whether an account exists. The auth error is ignored for
+          // the same reason, so the UI always shows the same response.
+          await supabase.auth.signInWithOtp({
+            email,
+            options: {
+              shouldCreateUser: false,
+              emailRedirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
+            },
+          });
 
           return {
             data: "If an account with that email exists, a login link has been sent to it",
@@ -152,40 +141,12 @@ export const userAuthAPI = createApi({
     >({
       queryFn: async ({ email }) => {
         try {
-          // first check if user exists in the database table
-          const { data } = await supabase
-            .from(supabaseUsersTableName)
-            .select("email")
-            .eq("email", email)
-            .single();
-          const userExistsInDb = data !== null ? true : false;
-
-          // then check if user exists in the authentication table. Means, if user already has an account
-          const accountExists: boolean = await supabase
-            .from(supabaseAuthUsersTableName)
-            .select("id")
-            .eq("email", email)
-            .then((res) =>
-              (
-                res as {
-                  data: { id: string }[];
-                }
-              )?.data?.length > 0
-                ? true
-                : false,
-            );
-          // send the appropriate email if an account exists, but always
-          // respond with the same generic message so the response can't
-          // be used to enumerate which emails have accounts
-          if (accountExists && userExistsInDb) {
-            await supabase.auth.resetPasswordForEmail(email, {
-              redirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
-            });
-          } else if (userExistsInDb && !accountExists) {
-            await supabase.auth.admin.inviteUserByEmail(email, {
-              redirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
-            });
-          }
+          // Supabase only sends an email if the account exists. Do not look the
+          // email up first or surface the error: either would reveal whether
+          // an account exists.
+          await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${import.meta.env.VITE_APP_DOMAIN_URL}/reset-password`,
+          });
 
           return {
             data: {

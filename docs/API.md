@@ -1,5 +1,7 @@
 # API Documentation
 
+> **Archived:** this project is no longer maintained. This document is kept for reference only.
+
 ## Overview
 
 This document details the API integration layer of the CrowdCredit application. The API is organized into two main modules:
@@ -268,4 +270,4 @@ npm run test:api
 For API-related issues:
 1. Check error codes documentation
 2. Review request/response logs
-3. Contact support team with relevant details
+3. This project is archived, so no further support is available

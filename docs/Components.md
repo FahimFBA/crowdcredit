@@ -1,5 +1,7 @@
 # Components Documentation
 
+> **Archived:** this project is no longer maintained. This document is kept for reference only.
+
 ## Overview
 
 This document provides detailed information about the reusable components in the CrowdCredit application. Components are organized into logical categories and follow a consistent pattern for props, state management, and styling.
@@ -385,4 +387,4 @@ For component-related issues:
 1. Check props documentation
 2. Review example usage
 3. Check error boundaries
-4. Create issue with reproduction
+4. This project is archived, so new issues are not accepted

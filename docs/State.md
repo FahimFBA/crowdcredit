@@ -1,5 +1,7 @@
 # State Management Documentation
 
+> **Archived:** this project is no longer maintained. This document is kept for reference only.
+
 ## Overview
 
 This document details the Redux state management implementation in the CrowdCredit application. The application uses Redux Toolkit for efficient state management with proper TypeScript integration.

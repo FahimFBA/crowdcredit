@@ -1,5 +1,9 @@
 # CrowdCredit - Loan Management Platform
 
+> [!WARNING]
+> **This project is archived and no longer maintained (December 2026).**
+> The code stays available for reference under the [MIT License](LICENSE), but there will be no new features, bug fixes, or security updates. Issues and pull requests are not accepted. Known dependency vulnerabilities were fixed before archiving; new ones will not be. If you want to run or build on this code, fork it and read [SECURITY.md](SECURITY.md) first.
+
 A modern web application built with React, TypeScript, and Vite for managing crowd-funding and loan operations.
 
 ## 🚀 Tech Stack
@@ -48,10 +52,12 @@ src/
 
 ## 🛠️ Setup & Installation
 
+Requires Node.js 22.12 or later (24 recommended).
+
 1. Clone the repository
 2. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 3. Copy `.env.example` to `.env` and configure environment variables
 4. Start development server:
@@ -172,11 +178,7 @@ API calls are organized in the `store/API` directory:
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a pull request
+This project is archived and does not accept contributions. You are welcome to fork it and continue development under the terms of the [MIT License](LICENSE).
 
 ## 🔧 Configuration
 
@@ -276,11 +278,8 @@ The application can be deployed using:
 
 ## 🤝 Support
 
-For support, please:
-1. Check existing documentation
-2. Review issue tracker
-3. Create a new issue if needed
+This project is archived, so no support is provided. The [docs](docs) folder and the [changelog](CHANGELOG.md) remain available for reference.
 
 ---
 
-This project is maintained with ❤️ by the CrowdCredit team.
+This project was built with ❤️ by the CrowdCredit team. It is now archived.
