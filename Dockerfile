@@ -1,5 +1,5 @@
 # Stage 1: Build environment
-FROM node:20-alpine as builder
+FROM node:24-alpine as builder
 
 # Set working directory
 WORKDIR /app
@@ -37,6 +37,7 @@ RUN echo 'server { \
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ { \
         expires 30d; \
         add_header Cache-Control "public, no-transform"; \
+        add_header X-Content-Type-Options "nosniff"; \
     } \
     # Security headers \
     add_header X-Frame-Options "SAMEORIGIN"; \

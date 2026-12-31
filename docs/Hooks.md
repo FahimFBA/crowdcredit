@@ -1,5 +1,7 @@
 # Custom Hooks Documentation
 
+> **Archived:** this project is no longer maintained. This document is kept for reference only.
+
 ## Overview
 
 This document details the custom React hooks available in the CrowdCredit application. These hooks encapsulate common functionality and provide reusable stateful logic across components.

@@ -1,5 +1,7 @@
 # Routing & Authentication Documentation
 
+> **Archived:** this project is no longer maintained. This document is kept for reference only.
+
 ## Overview
 
 This document details the routing and authentication implementation in the CrowdCredit application. The application uses React Router for navigation and Supabase for authentication.

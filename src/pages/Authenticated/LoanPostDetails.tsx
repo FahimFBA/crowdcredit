@@ -21,8 +21,6 @@ export const LoanPostDetails = withTemplate(() => {
     id: params.id!,
   });
 
-  console.log(data);
-
   const { created_at, loan_amount, loan_purpose, updated_at, bidders } =
     data || {};
 

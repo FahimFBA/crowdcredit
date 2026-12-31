@@ -181,7 +181,6 @@ export const notificationsSlice = createSlice({
         }),
       )
       .addMatcher(emailSignup.matchRejected, (_, action) => {
-        console.log(action);
         toastBuilderShortcut({
           type: "error",
           message: "Error signing up!",

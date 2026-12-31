@@ -1,12 +1,14 @@
 # Deployment Guide
 
+> **Archived:** this project is no longer maintained. This document is kept for reference only.
+
 This document outlines how to deploy the CrowdCredit application using Docker and explains the CI/CD setup.
 
 ## Docker Setup
 
 ### Prerequisites
 - Docker and Docker Compose installed on your system
-- Node.js 20.x (for local development)
+- Node.js 22.12 or later, 24 recommended (for local development)
 - Docker Hub account (for deployment)
 
 ### Development Environment
@@ -53,6 +55,8 @@ docker run -p 80:80 crowdcredit:prod
 ## CI/CD Pipeline
 
 The project uses GitHub Actions for continuous integration and deployment.
+
+GitHub Actions does not run in an archived repository. The workflows below apply only to forks.
 
 ### CI Workflow (.github/workflows/ci.yml)
 
@@ -137,4 +141,4 @@ Copy `.env.example` to `.env` and update the values accordingly.
    - Verify Docker Hub credentials
    - Ensure sufficient permissions
 
-For additional support, please create an issue in the GitHub repository.
+This project is archived, so no further support is available.
